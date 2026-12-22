@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VR Tour 360° — SMKN 8 JAKARTA</title>
+  <meta name="description"
+    content="Virtual Reality (VR) Tour 360° interaktif dengan gamifikasi resmi SMK Negeri 8 Jakarta. Jelajahi sarana prasarana, profil sekolah, dan program keahlian." />
+
+  <!-- Font Bersih & Profesional: Plus Jakarta Sans & IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Pannellum 2.5.6 Viewer 360° via CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
+
+  <!-- Stylesheet Utama -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <div class="portal-shell">
+    <!-- =========================================================
+         TOP UTILITY BAR (Gaya Portal Pendidikan Resmi)
+         ========================================================= -->
+    <div class="utility-bar" aria-label="Informasi layanan sekolah">
+      <div class="utility-left">
+        <span class="util-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <polyline points="12 7 12 12 15 15" />
+          </svg>
+          Jam Layanan: 06:30 - 15:00
+        </span>
+        <span class="util-sep" aria-hidden="true">|</span>
+        <a class="util-item" href="tel:+62217996493">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          +6221-7996493
+        </a>
+        <span class="util-sep" aria-hidden="true">|</span>
+        <a class="util-item" href="mailto:info@smkn8jakarta.sch.id">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-10 6L2 7" />
+          </svg>
+          info@smkn8jakarta.sch.id
+        </a>
+      </div>
+      <div class="utility-right">
+        <span class="accred-tag">Akreditasi A (Unggul)</span>
+        <a class="util-link" href="https://smkn8jakarta.sch.id" target="_blank"
+          rel="noopener noreferrer">smkn8jakarta.sch.id ↗</a>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         HEADER UTAMA & NAVIGASI PORTAL SMKN 8 JAKARTA
+         ========================================================= -->
+    <header class="portal-header">
+      <div class="brand">
+        <div class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 3L6 10.5V23.2C6 34 13.7 42.9 24 45.5C34.3 42.9 42 34 42 23.2V10.5L24 3Z" fill="#0E3A66"
+              stroke="#F2A900" stroke-width="2" />
+            <path d="M24 13L13 18.5L24 24L35 18.5L24 13Z" fill="#FFFFFF" />
+            <path d="M16.5 22V28C16.5 28 19.8 31 24 31C28.2 31 31.5 28 31.5 28V22L24 25.8L16.5 22Z" fill="#E2E8F0" />
+            <text x="24" y="39" text-anchor="middle" fill="#F2A900" font-size="8.5" font-weight="800"
+              font-family="Plus Jakarta Sans, sans-serif">8</text>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <h1>SMKN 8 JAKARTA</h1>
+          <span>Virtual Tour 360° • Kami berkualitas dan dipercaya</span>
+        </div>
+      </div>
+
+      <!-- Navigasi Desktop -->
+      <nav id="main-nav" class="main-nav" aria-label="Menu utama portal">
+        <button class="nav-btn active" type="button" data-action="tour">Tour 360°</button>
+        <button class="nav-btn" type="button" data-open-sheet="profile">Profil & Jurusan</button>
+        <button class="nav-btn" type="button" data-open-sheet="sarana">Sarana</button>
+        <button class="nav-btn" type="button" data-open-sheet="panoramas">Daftar Panorama</button>
+        <button class="nav-btn" type="button" data-open-sheet="location">Lokasi</button>
+        <button class="nav-btn nav-btn-missions" type="button" data-open-sheet="missions">
+          Misi & Badge
+          <span id="nav-badge-dot" class="nav-count mono">0/3</span>
+        </button>
+      </nav>
+
+      <!-- Tombol Menu Mobile -->
+      <button id="btn-mobile-menu" class="mobile-menu-btn" type="button" aria-label="Buka menu navigasi"
+        aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Dropdown Menu Mobile -->
+    <div id="mobile-nav-drawer" class="mobile-nav-drawer hidden" aria-label="Menu mobile">
+      <button class="m-nav-item active" type="button" data-action="tour">Tour 360°</button>
+      <button class="m-nav-item" type="button" data-open-sheet="profile">Profil & Jurusan</button>
+      <button class="m-nav-item" type="button" data-open-sheet="sarana">Sarana & Prasarana</button>
+      <button class="m-nav-item" type="button" data-open-sheet="panoramas">Daftar Panorama (7 Area)</button>
+      <button class="m-nav-item" type="button" data-open-sheet="location">Lokasi & Peta</button>
+      <button class="m-nav-item" type="button" data-open-sheet="missions">Misi & Badge (<span
+          id="mobile-badge-count">0/3</span>)</button>
+    </div>
+
+    <!-- =========================================================
+         KANVAS UTAMA: VIEWER PANORAMA 360°
+         ========================================================= -->
+    <main class="viewer-stage">
+      <div id="panorama" aria-label="Tampilan panorama 360 derajat SMK Negeri 8 Jakarta"></div>
+
+      <!-- Strip Info Ruangan & Progres Gamifikasi (Ringkas di Tepi Atas) -->
+      <div class="viewer-top-overlay">
+        <div class="scene-chip">
+          <span id="scene-index-label" class="scene-index mono">01/07</span>
+          <div class="scene-chip-text">
+            <span id="scene-category-label" class="scene-cat">Akses Utama</span>
+            <strong id="scene-title-label" class="scene-title">Gerbang Utama & Halaman Depan</strong>
+          </div>
+        </div>
+
+        <button id="btn-progress-chip" class="progress-chip" type="button" title="Lihat Misi & Badge">
+          <div class="progress-chip-row">
+            <span id="hud-progress-label">Progres: 0/7 Ruang (0%)</span>
+            <strong id="hud-score-label" class="mono">0 Poin</strong>
+          </div>
+          <div class="progress-bar-track">
+            <div id="hud-progress-fill" class="progress-bar-fill" style="width: 0%"></div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Kartu Sambutan Ringkas di Sudut Kiri Bawah (Tidak Menutupi Panorama) -->
+      <section id="intro-card" class="intro-card" aria-label="Panduan singkat tur virtual">
+        <button id="btn-close-intro" class="intro-close" type="button" aria-label="Tutup panduan">×</button>
+        <p class="intro-kicker">Portal Tur Virtual 360°</p>
+        <h2>Selamat Datang di SMKN 8 Jakarta</h2>
+        <p>Jelajahi <strong>7 area sekolah</strong> langsung dari layar Anda. Klik penanda <strong>i</strong> untuk
+          informasi sarana (+10 poin) dan <strong>★</strong> untuk kuis misi (+50 poin).</p>
+        <div class="intro-actions">
+          <button id="btn-start-tour" class="btn btn-primary" type="button">Mulai Eksplorasi</button>
+          <button class="btn btn-outline" type="button" data-open-sheet="panoramas">Daftar Ruangan</button>
+        </div>
+      </section>
+
+      <!-- Helper Koordinat Live (Opsional untuk Penyuntingan Hotspot) -->
+      <div id="coord-helper" class="coord-box hidden" aria-live="polite">
+        <span class="coord-lbl">Pitch</span>
+        <strong id="coord-pitch" class="mono">0.0°</strong>
+        <span class="coord-sep">|</span>
+        <span class="coord-lbl">Yaw</span>
+        <strong id="coord-yaw" class="mono">0.0°</strong>
+        <button id="btn-copy-coord" class="coord-copy-btn" type="button">Salin</button>
+      </div>
+
+      <!-- Bar Kontrol Viewer (Ringkas di Tepi Bawah Kanvas) -->
+      <div class="viewer-controls-bar" role="toolbar" aria-label="Kontrol panorama 360 derajat">
+        <div class="ctrl-group">
+          <button id="btn-prev-scene" class="ctrl-btn" type="button" title="Ruangan Sebelumnya"
+            aria-label="Ruangan sebelumnya">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+          <span id="ctrl-scene-counter" class="ctrl-counter mono">1 / 7</span>
+          <button id="btn-next-scene" class="ctrl-btn" type="button" title="Ruangan Berikutnya"
+            aria-label="Ruangan berikutnya">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <span class="ctrl-divider" aria-hidden="true"></span>
+
+        <div class="ctrl-group">
+          <button id="btn-zoom-in" class="ctrl-btn" type="button" title="Zoom In" aria-label="Perbesar tampilan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m21 21-4.3-4.3" />
+              <path d="M11 8v6" />
+              <path d="M8 11h6" />
+            </svg>
+          </button>
+          <button id="btn-zoom-out" class="ctrl-btn" type="button" title="Zoom Out" aria-label="Perkecil tampilan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m21 21-4.3-4.3" />
+              <path d="M8 11h6" />
+            </svg>
+          </button>
+          <button id="btn-reset-view" class="ctrl-btn" type="button" title="Reset View"
+            aria-label="Reset sudut pandang">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
+          <button id="btn-autorotate" class="ctrl-btn" type="button" title="Putar Otomatis" aria-label="Putar otomatis"
+            aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+              <path d="M21 3v5h-5" />
+            </svg>
+          </button>
+          <button id="btn-audio" class="ctrl-btn" type="button" title="Audio Backsound"
+            aria-label="Putar atau bisukan musik latar" aria-pressed="false">
+            <svg id="icon-audio-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="22" y1="9" x2="16" y2="15" />
+              <line x1="16" y1="9" x2="22" y2="15" />
+            </svg>
+            <svg id="icon-audio-on" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+          </button>
+          <button id="btn-coords" class="ctrl-btn" type="button" title="Koordinat Pitch & Yaw"
+            aria-label="Tampilkan koordinat pitch dan yaw" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="6" />
+              <line x1="12" y1="2" x2="12" y2="6" />
+              <line x1="12" y1="18" x2="12" y2="22" />
+              <line x1="2" y1="12" x2="6" y2="12" />
+              <line x1="18" y1="12" x2="22" y2="12" />
+            </svg>
+          </button>
+          <button id="btn-fullscreen" class="ctrl-btn" type="button" title="Fullscreen" aria-label="Layar penuh">
+            <svg id="icon-fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+            </svg>
+            <svg id="icon-fs-exit" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Toast Notifikasi Ringkas -->
+      <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+    </main>
+
+    <!-- =========================================================
+         FOOTER KONTAK RESMI (Ringkas, Selalu Jelas)
+         ========================================================= -->
+    <footer class="portal-footer" aria-label="Informasi kontak SMK Negeri 8 Jakarta">
+      <div class="footer-items">
+        <span><strong>Alamat:</strong> Jl. Raya Pejaten, Pasar Minggu, Jakarta Selatan 12510</span>
+        <span class="f-dot" aria-hidden="true">•</span>
+        <span><strong>Layanan:</strong> 06:30 - 15:00</span>
+        <span class="f-dot" aria-hidden="true">•</span>
+        <a href="tel:+62217996493">+6221-7996493</a>
+        <span class="f-dot" aria-hidden="true">•</span>
+        <a href="mailto:info@smkn8jakarta.sch.id">info@smkn8jakarta.sch.id</a>
+      </div>
+      <div class="footer-copy">© SMK Negeri 8 Jakarta</div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       BACKDROP & PANEL SAMPING (Gaya Lembar Informasi Sekolah)
+       ========================================================= -->
+  <div id="sheet-scrim" class="sheet-scrim hidden" aria-hidden="true"></div>
+
+  <!-- PANEL: PROFIL & JURUSAN -->
+  <aside id="sheet-profile" class="info-sheet hidden" role="dialog" aria-modal="true"
+    aria-labelledby="sheet-profile-title">
+    <div class="sheet-header">
+      <div>
+        <span class="sheet-kicker">Profil Sekolah</span>
+        <h2 id="sheet-profile-title">Profil & Program Keahlian</h2>
+      </div>
+      <button class="sheet-close" type="button" data-close-sheet aria-label="Tutup panel">×</button>
+    </div>
+    <div id="profile-body" class="sheet-body"></div>
+  </aside>
+
+  <!-- PANEL: SARANA & PRASARANA -->
+  <aside id="sheet-sarana" class="info-sheet hidden" role="dialog" aria-modal="true"
+    aria-labelledby="sheet-sarana-title">
+    <div class="sheet-header">
+      <div>
+        <span class="sheet-kicker">Fasilitas Pendidikan</span>
+        <h2 id="sheet-sarana-title">Sarana & Prasarana</h2>
+      </div>
+      <button class="sheet-close" type="button" data-close-sheet aria-label="Tutup panel">×</button>
+    </div>
+    <div id="sarana-body" class="sheet-body"></div>
+  </aside>
+
+  <!-- PANEL: DAFTAR PANORAMA (7 SCENE) -->
+  <aside id="sheet-panoramas" class="info-sheet hidden" role="dialog" aria-modal="true"
+    aria-labelledby="sheet-panoramas-title">
+    <div class="sheet-header">
+      <div>
+        <span class="sheet-kicker">Navigasi Virtual Tour</span>
+        <h2 id="sheet-panoramas-title">Daftar Panorama (7 Area)</h2>
+      </div>
+      <button class="sheet-close" type="button" data-close-sheet aria-label="Tutup panel">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="sheet-summary-strip">
+        <span>Status Kunjungan</span>
+        <strong id="pano-sheet-counter" class="mono">0/7 Ruangan</strong>
+      </div>
+      <div id="panorama-list" class="panorama-list"></div>
+    </div>
+  </aside>
+
+  <!-- PANEL: LOKASI & PETA GOOGLE MAPS -->
+  <aside id="sheet-location" class="info-sheet info-sheet-wide hidden" role="dialog" aria-modal="true"
+    aria-labelledby="sheet-location-title">
+    <div class="sheet-header">
+      <div>
+        <span class="sheet-kicker">Peta & Kontak Resmi</span>
+        <h2 id="sheet-location-title">Lokasi SMK Negeri 8 Jakarta</h2>
+      </div>
+      <button class="sheet-close" type="button" data-close-sheet aria-label="Tutup panel">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="map-container">
+        <iframe id="gmaps-iframe" title="Peta Lokasi SMK Negeri 8 Jakarta" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade" allowfullscreen>
+        </iframe>
+      </div>
+      <dl class="contact-table">
+        <div>
+          <dt>Alamat</dt>
+          <dd id="loc-address"></dd>
+        </div>
+        <div>
+          <dt>Jam Layanan</dt>
+          <dd id="loc-hours"></dd>
+        </div>
+        <div>
+          <dt>Telepon</dt>
+          <dd id="loc-phone" class="mono"></dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd id="loc-email"></dd>
+        </div>
+        <div>
+          <dt>Koordinat</dt>
+          <dd id="loc-coords" class="mono"></dd>
+        </div>
+      </dl>
+    </div>
+    <div class="sheet-footer sheet-footer-row">
+      <button id="btn-copy-address" class="btn btn-outline" type="button">Salin Alamat</button>
+      <a id="gmaps-link" class="btn btn-primary btn-grow" href="#" target="_blank" rel="noopener noreferrer">Buka di
+        Google Maps ↗</a>
+    </div>
+  </aside>
+
+  <!-- PANEL: MISI, SKOR & BADGE -->
+  <aside id="sheet-missions" class="info-sheet hidden" role="dialog" aria-modal="true"
+    aria-labelledby="sheet-missions-title">
+    <div class="sheet-header">
+      <div>
+        <span class="sheet-kicker">Progres Eksplorasi</span>
+        <h2 id="sheet-missions-title">Misi & Badge Pencapaian</h2>
+      </div>
+      <button class="sheet-close" type="button" data-close-sheet aria-label="Tutup panel">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="score-panel">
+        <div class="score-grid">
+          <div class="score-cell">
+            <span>Total Skor</span>
+            <strong id="m-score" class="mono text-gold">0</strong>
+          </div>
+          <div class="score-cell">
+            <span>Ruangan</span>
+            <strong id="m-visited" class="mono">0/7</strong>
+          </div>
+          <div class="score-cell">
+            <span>Info</span>
+            <strong id="m-info" class="mono">0/7</strong>
+          </div>
+          <div class="score-cell">
+            <span>Kuis</span>
+            <strong id="m-quiz" class="mono">0/7</strong>
+          </div>
+        </div>
+        <div class="score-meter">
+          <div class="score-meter-row">
+            <span>Progres Tur Sekolah</span>
+            <strong id="m-percent" class="mono">0%</strong>
+          </div>
+          <div class="progress-bar-track progress-bar-lg">
+            <div id="m-bar" class="progress-bar-fill" style="width: 0%"></div>
+          </div>
+          <small>+20 ruang baru · +10 info sarana · +50 kuis benar</small>
+        </div>
+      </div>
+
+      <div class="sheet-block">
+        <h3 class="block-title">Badge Pencapaian <span id="m-badge-counter" class="mono">0/3</span></h3>
+        <div id="badge-list" class="badge-list"></div>
+      </div>
+
+      <div class="sheet-block">
+        <h3 class="block-title">Daftar Misi Ruangan</h3>
+        <div id="mission-list" class="mission-list"></div>
+      </div>
+    </div>
+    <div class="sheet-footer">
+      <button id="btn-reset-progress" class="btn btn-danger-outline btn-block" type="button">Reset Progres</button>
+    </div>
+  </aside>
+
+  <!-- PANEL: INFORMASI HOTSPOT RUANGAN -->
+  <aside id="sheet-hotspot-info" class="info-sheet hidden" role="dialog" aria-modal="true"
+    aria-labelledby="hs-info-title">
+    <div class="sheet-header">
+      <div>
+        <span id="hs-info-category" class="sheet-kicker">Informasi Sarana</span>
+        <h2 id="hs-info-title">Nama Ruangan</h2>
+      </div>
+      <button class="sheet-close" type="button" data-close-sheet aria-label="Tutup informasi">×</button>
+    </div>
+    <div class="sheet-body">
+      <p id="hs-info-desc" class="info-prose"></p>
+      <div class="sheet-block">
+        <h3 class="block-title">Fasilitas & Fungsi Utama</h3>
+        <ul id="hs-info-list" class="bullet-list"></ul>
+      </div>
+    </div>
+    <div class="sheet-footer">
+      <button id="btn-claim-info" class="btn btn-success btn-block" type="button">
+        <span id="btn-claim-info-text">Klaim Informasi (+10 Poin)</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- PANEL: KUIS / MISI RUANGAN -->
+  <aside id="sheet-quiz" class="info-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="quiz-title">
+    <div class="sheet-header">
+      <div>
+        <span id="quiz-kicker" class="sheet-kicker sheet-kicker-gold">Misi Ruangan · +50 Poin</span>
+        <h2 id="quiz-title">Tantangan Ruangan</h2>
+      </div>
+      <button class="sheet-close" type="button" data-close-sheet aria-label="Tutup kuis">×</button>
+    </div>
+    <div class="sheet-body">
+      <p id="quiz-question" class="quiz-question"></p>
+      <div id="quiz-options" class="quiz-options" role="radiogroup" aria-labelledby="quiz-question"></div>
+      <div id="quiz-feedback" class="quiz-feedback hidden" role="status"></div>
+    </div>
+    <div class="sheet-footer sheet-footer-row">
+      <button id="btn-retry-quiz" class="btn btn-outline hidden" type="button">Coba Lagi</button>
+      <button id="btn-submit-quiz" class="btn btn-gold btn-grow" type="button" disabled>Periksa Jawaban</button>
+      <button id="btn-done-quiz" class="btn btn-primary btn-grow hidden" type="button" data-close-sheet>Lanjutkan
+        Tur</button>
+    </div>
+  </aside>
+
+  <!-- MODAL KONFIRMASI RESET PROGRES -->
+  <div id="modal-reset" class="modal-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal-backdrop" data-close-modal="modal-reset"></div>
+    <div class="modal-box">
+      <span class="sheet-kicker sheet-kicker-danger">Konfirmasi Reset</span>
+      <h2 id="reset-title">Reset seluruh progres tur?</h2>
+      <p>Skor, daftar ruangan terkunjungi, informasi sarana yang sudah diklaim, kuis selesai, dan badge akan
+        dikembalikan ke nol.</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" type="button" data-close-modal="modal-reset">Batal</button>
+        <button id="btn-confirm-reset" class="btn btn-danger" type="button">Ya, Reset Progres</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PERINGATAN FILE:// (CORS WEBGL) -->
+  <div id="modal-cors" class="modal-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="cors-title">
+    <div class="modal-backdrop" data-close-modal="modal-cors"></div>
+    <div class="modal-box">
+      <span class="sheet-kicker">Catatan Teknis</span>
+      <h2 id="cors-title">Buka Melalui Server Lokal</h2>
+      <p>Browser memblokir gambar WebGL 360° jika <code>index.html</code> dibuka langsung lewat <code>file://</code>.
+        Jalankan dengan <strong>VS Code Live Server</strong> atau ketik perintah berikut di terminal:</p>
+      <pre class="code-box">python -m http.server 8000</pre>
+      <p class="small-muted">Lalu buka <strong>http://localhost:8000</strong> di browser.</p>
+      <div class="modal-actions">
+        <button id="btn-dismiss-cors" class="btn btn-primary" type="button">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pannellum 2.5.6 via jsDelivr CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+
+  <!-- Logika Aplikasi & Data Terstruktur -->
+  <script src="./app.js"></script>
+</body>
+
+</html>
